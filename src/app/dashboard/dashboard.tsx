@@ -30,16 +30,16 @@ export default function Dashboard() {
   const [currentTime, setCurrentTime] = useState(new Date());
   const [isEditMode, setIsEditMode] = useState(false);
   const [widgets, setWidgets] = useState<Widget[]>([
-    { id: 1, type: 'weather', x: 0, y: 0, w: 4, h: 5, title: 'Weather Forecast' },
+    { id: 1, type: 'weather', x: 0, y: 0, w: 4, h: 6, title: 'Weather Forecast' },
     { id: 2, type: 'soil-moisture', x: 4, y: 0, w: 2, h: 3, title: 'Soil Moisture' },
     { id: 3, type: 'temperature', x: 6, y: 0, w: 2, h: 3, title: 'Temperature' },
-    { id: 4, type: 'nutrients', x: 8, y: 0, w: 4, h: 3, title: 'Soil Nutrients' },
-    { id: 5, type: 'alerts', x: 0, y: 8, w: 6, h: 3, title: 'System Alerts' },
-    { id: 6, type: 'crop-status', x: 0, y: 11, w: 12, h: 3, title: 'Crop Status' },
-    { id: 7, type: 'humidity', x: 4, y: 4, w: 2, h: 3, title: 'Humidity' },
-    { id: 8, type: 'ph-level', x: 6, y: 4, w: 2, h: 3, title: 'pH Level' },
-    { id: 9, type: 'light', x: 6, y: 8, w: 3, h: 3, title: 'Light Intensity' },
-    { id: 10, type: 'quick-stats', x: 9, y: 8, w: 3, h: 3, title: 'Quick Stats' }
+    { id: 4, type: 'nutrients', x: 8, y: 0, w: 4, h: 4, title: 'Soil Nutrients' },
+    { id: 5, type: 'alerts', x: 0, y: 6, w: 6, h: 3, title: 'System Alerts' },
+    { id: 6, type: 'crop-status', x: 0, y: 9, w: 12, h: 3, title: 'Crop Status' },
+    { id: 7, type: 'humidity', x: 4, y: 3, w: 2, h: 3, title: 'Humidity' },
+    { id: 8, type: 'ph-level', x: 6, y: 3, w: 2, h: 3, title: 'pH Level' },
+    { id: 9, type: 'light', x: 6, y: 6, w: 2, h: 3, title: 'Light Intensity' },
+    { id: 10, type: 'quick-stats', x: 8, y: 4, w: 3, h: 3, title: 'Quick Stats' }
   ]);
 
   // Mock data - replace with your Raspberry Pi data
@@ -153,7 +153,7 @@ export default function Dashboard() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-green-50 to-blue-50 p-4">
-      <div className="max-w-full mx-auto">
+      <div className="max-w-7xl mx-auto">
         <Header 
           currentTime={currentTime}
           weatherData={weatherData}
@@ -166,7 +166,7 @@ export default function Dashboard() {
           layout={layout}
           cols={12}
           rowHeight={60}
-          width={1400}
+          width={1280}
           isDraggable={isEditMode}
           isResizable={isEditMode}
           onLayoutChange={onLayoutChange}
