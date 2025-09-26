@@ -21,7 +21,7 @@ import {
   Widget 
 } from '@/types/dashboard';
 
-// Add react-grid-layout
+
 import GridLayout, { Layout } from 'react-grid-layout';
 import 'react-grid-layout/css/styles.css';
 import 'react-resizable/css/styles.css';
@@ -131,7 +131,6 @@ export default function Dashboard() {
     }
   };
 
-  // Map widgets to react-grid-layout layout
   const layout: Layout[] = widgets.map(widget => ({
     i: widget.id.toString(),
     x: widget.x,
@@ -141,7 +140,6 @@ export default function Dashboard() {
     static: !isEditMode
   }));
 
-  // When layout changes (drag or resize), update widget positions
   const onLayoutChange = (newLayout: Layout[]) => {
     setWidgets(widgets =>
       widgets.map(widget => {
@@ -163,17 +161,16 @@ export default function Dashboard() {
           onToggleEditMode={handleToggleEditMode}
         />
 
-        {/* Widget Grid with react-grid-layout */}
         <GridLayout
           className="layout"
           layout={layout}
           cols={12}
-          rowHeight={60}  // Increase from 40 to 60
+          rowHeight={60}
           width={1400}
           isDraggable={isEditMode}
           isResizable={isEditMode}
           onLayoutChange={onLayoutChange}
-          margin={[8, 8]}  // Reduce margin from [16, 16] to [8, 8]
+          margin={[16, 16]}
           containerPadding={[0, 0]}
           useCSSTransforms={true}
         >
