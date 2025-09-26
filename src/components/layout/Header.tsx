@@ -21,7 +21,7 @@ const Header: React.FC<HeaderProps> = ({
         <div className="flex items-center gap-4">
           <Leaf className="w-8 h-8 text-green-600" />
           <div>
-            <h1 className="text-2xl font-bold text-gray-800">Crop Management System</h1>
+            <h1 className="text-sm sm:text-2xl font-bold text-gray-800">Crop Management System</h1>
             <p className="text-gray-600 text-sm flex items-center gap-2">
               <MapPin className="w-4 h-4" />
               Farm Location • {currentTime.toLocaleString()}
@@ -30,8 +30,8 @@ const Header: React.FC<HeaderProps> = ({
         </div>
         <div className="flex items-center gap-4">
           <div className="text-right">
-            <div className="text-2xl font-bold text-gray-800">{weatherData.current.temp}°C</div>
-            <div className="text-sm text-gray-600">{weatherData.current.condition}</div>
+            <div className="text-base sm:text-2xl font-bold text-gray-800">{weatherData.current.temp}°C</div>
+            <div className="text-xs sm:text-sm text-gray-600">{weatherData.current.condition}</div>
           </div>
           <button
             onClick={onToggleEditMode}
@@ -41,8 +41,8 @@ const Header: React.FC<HeaderProps> = ({
                 : 'bg-blue-500 text-white hover:bg-blue-600'
             }`}
           >
-            <Settings className="w-4 h-4" />
-            {isEditMode ? 'Exit Edit' : 'Edit Layout'}
+            <Settings className="w-3 h-3 sm:w-4 sm:h-4" />
+            <span className="hidden xs:block">{isEditMode ? 'Exit Edit' : 'Edit Layout'}</span>
           </button>
         </div>
       </div>
