@@ -1,4 +1,4 @@
-'use client'; // Add this if using App Router
+'use client';
 
 import React, { useState, useEffect } from 'react';
 import Header from '@/components/layout/Header';
@@ -21,20 +21,25 @@ import {
   Widget 
 } from '@/types/dashboard';
 
+// Add react-grid-layout
+import GridLayout, { Layout } from 'react-grid-layout';
+import 'react-grid-layout/css/styles.css';
+import 'react-resizable/css/styles.css';
+
 export default function Dashboard() {
   const [currentTime, setCurrentTime] = useState(new Date());
   const [isEditMode, setIsEditMode] = useState(false);
   const [widgets, setWidgets] = useState<Widget[]>([
-    { id: 1, type: 'weather', x: 0, y: 0, w: 4, h: 6, title: 'Weather Forecast' },
+    { id: 1, type: 'weather', x: 0, y: 0, w: 4, h: 5, title: 'Weather Forecast' },
     { id: 2, type: 'soil-moisture', x: 4, y: 0, w: 2, h: 3, title: 'Soil Moisture' },
     { id: 3, type: 'temperature', x: 6, y: 0, w: 2, h: 3, title: 'Temperature' },
-    { id: 4, type: 'nutrients', x: 8, y: 0, w: 4, h: 6, title: 'Soil Nutrients' },
-    { id: 5, type: 'alerts', x: 0, y: 6, w: 6, h: 2, title: 'System Alerts' },
-    { id: 6, type: 'crop-status', x: 0, y: 8, w: 12, h: 4, title: 'Crop Status' },
-    { id: 7, type: 'humidity', x: 4, y: 3, w: 2, h: 3, title: 'Humidity' },
-    { id: 8, type: 'ph-level', x: 6, y: 3, w: 2, h: 3, title: 'pH Level' },
-    { id: 9, type: 'light', x: 6, y: 6, w: 3, h: 2, title: 'Light Intensity' },
-    { id: 10, type: 'quick-stats', x: 9, y: 6, w: 3, h: 2, title: 'Quick Stats' }
+    { id: 4, type: 'nutrients', x: 8, y: 0, w: 4, h: 3, title: 'Soil Nutrients' },
+    { id: 5, type: 'alerts', x: 0, y: 8, w: 6, h: 3, title: 'System Alerts' },
+    { id: 6, type: 'crop-status', x: 0, y: 11, w: 12, h: 3, title: 'Crop Status' },
+    { id: 7, type: 'humidity', x: 4, y: 4, w: 2, h: 3, title: 'Humidity' },
+    { id: 8, type: 'ph-level', x: 6, y: 4, w: 2, h: 3, title: 'pH Level' },
+    { id: 9, type: 'light', x: 6, y: 8, w: 3, h: 3, title: 'Light Intensity' },
+    { id: 10, type: 'quick-stats', x: 9, y: 8, w: 3, h: 3, title: 'Quick Stats' }
   ]);
 
   // Mock data - replace with your Raspberry Pi data
@@ -126,6 +131,28 @@ export default function Dashboard() {
     }
   };
 
+  // Map widgets to react-grid-layout layout
+  const layout: Layout[] = widgets.map(widget => ({
+    i: widget.id.toString(),
+    x: widget.x,
+    y: widget.y,
+    w: widget.w,
+    h: widget.h,
+    static: !isEditMode
+  }));
+
+  // When layout changes (drag or resize), update widget positions
+  const onLayoutChange = (newLayout: Layout[]) => {
+    setWidgets(widgets =>
+      widgets.map(widget => {
+        const l = newLayout.find(item => item.i === widget.id.toString());
+        return l
+          ? { ...widget, x: l.x, y: l.y, w: l.w, h: l.h }
+          : widget;
+      })
+    );
+  };
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-green-50 to-blue-50 p-4">
       <div className="max-w-full mx-auto">
@@ -136,10 +163,26 @@ export default function Dashboard() {
           onToggleEditMode={handleToggleEditMode}
         />
 
-        {/* Widget Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-8 xl:grid-cols-12 gap-4 auto-rows-fr">
-          {widgets.map(widget => renderWidget(widget))}
-        </div>
+        {/* Widget Grid with react-grid-layout */}
+        <GridLayout
+          className="layout"
+          layout={layout}
+          cols={12}
+          rowHeight={60}  // Increase from 40 to 60
+          width={1400}
+          isDraggable={isEditMode}
+          isResizable={isEditMode}
+          onLayoutChange={onLayoutChange}
+          margin={[8, 8]}  // Reduce margin from [16, 16] to [8, 8]
+          containerPadding={[0, 0]}
+          useCSSTransforms={true}
+        >
+          {widgets.map(widget => (
+            <div key={widget.id.toString()}>
+              {renderWidget(widget)}
+            </div>
+          ))}
+        </GridLayout>
 
         <Footer 
           currentTime={currentTime}
