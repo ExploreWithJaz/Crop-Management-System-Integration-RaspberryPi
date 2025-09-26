@@ -21,7 +21,7 @@ const Header: React.FC<HeaderProps> = ({
         <div className="flex items-center gap-4">
           <Leaf className="w-8 h-8 text-green-600" />
           <div>
-            <h1 className="text-2xl font-bold text-gray-800">Smart Farm Dashboard</h1>
+            <h1 className="text-2xl font-bold text-gray-800">Crop Management System</h1>
             <p className="text-gray-600 text-sm flex items-center gap-2">
               <MapPin className="w-4 h-4" />
               Farm Location • {currentTime.toLocaleString()}

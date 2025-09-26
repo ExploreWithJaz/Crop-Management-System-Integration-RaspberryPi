@@ -160,7 +160,7 @@ export default function Dashboard() {
           isEditMode={isEditMode}
           onToggleEditMode={handleToggleEditMode}
         />
-
+        <h1 className="text-2xl font-bold text-gray-800 mb-4">Dashboard</h1>
         <GridLayout
           className="layout"
           layout={layout}
