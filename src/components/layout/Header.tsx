@@ -1,22 +1,53 @@
-import React from 'react'
+import React from 'react';
+import { Leaf, MapPin, Settings } from 'lucide-react';
+import { WeatherData } from '@/types/dashboard';
 
-function Header() {
-    return (
-        <div className='bg-[#455a4d]'>
-            <div className='flex justify-between items-center p-4 max-w-[1600px] m-auto text-white'>
-                <div className='flex items-center space-x-4 font-bold text-[#92b62b] text-2xl'>
-                    <img className='w-12 h-12' src="https://img.pikbest.com/png-images/20241029/an-agriculture-logo-sun-and-crops-icon_11024322.png!sw800" alt="IoT Crop Manager Logo" />
-                    <h3>IoT Crop Manager</h3>
-                </div>
-                <div className='space-x-4 text-[#d1e2e0] font-bold'>
-                    <a href="">Dashboard</a>
-                    <a href="">Forecasts</a>
-                    <a href="">Recommendations</a>
-                    <a href="">Alerts</a>
-                </div>
-            </div>
-        </div>
-    )
+interface HeaderProps {
+  currentTime: Date;
+  weatherData: WeatherData;
+  isEditMode: boolean;
+  onToggleEditMode: () => void;
 }
 
-export default Header
+const Header: React.FC<HeaderProps> = ({ 
+  currentTime, 
+  weatherData, 
+  isEditMode, 
+  onToggleEditMode 
+}) => {
+  return (
+    <div className="mb-6">
+      <div className="flex items-center justify-between bg-white rounded-lg shadow-lg p-4">
+        <div className="flex items-center gap-4">
+          <Leaf className="w-8 h-8 text-green-600" />
+          <div>
+            <h1 className="text-2xl font-bold text-gray-800">Smart Farm Dashboard</h1>
+            <p className="text-gray-600 text-sm flex items-center gap-2">
+              <MapPin className="w-4 h-4" />
+              Farm Location • {currentTime.toLocaleString()}
+            </p>
+          </div>
+        </div>
+        <div className="flex items-center gap-4">
+          <div className="text-right">
+            <div className="text-2xl font-bold text-gray-800">{weatherData.current.temp}°C</div>
+            <div className="text-sm text-gray-600">{weatherData.current.condition}</div>
+          </div>
+          <button
+            onClick={onToggleEditMode}
+            className={`flex items-center gap-2 px-4 py-2 rounded-lg transition-all duration-200 ${
+              isEditMode 
+                ? 'bg-red-500 text-white hover:bg-red-600' 
+                : 'bg-blue-500 text-white hover:bg-blue-600'
+            }`}
+          >
+            <Settings className="w-4 h-4" />
+            {isEditMode ? 'Exit Edit' : 'Edit Layout'}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Header;

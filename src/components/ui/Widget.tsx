@@ -1,34 +1,48 @@
-import React, { ReactNode } from 'react'
-
-type WidgetVariant = 'default' | 'primary' | 'secondary'
-
-type WidgetSize = 'small' | 'medium' | 'large'
+import React, { ReactNode } from 'react';
+import { X } from 'lucide-react';
 
 interface WidgetProps {
-  variant?: WidgetVariant
-  size?: WidgetSize
-  children: ReactNode
-  className?: string;
+  widget: {
+    id: number;
+    title: string;
+    w: number;
+    h: number;
+  };
+  isEditMode: boolean;
+  onRemove?: (id: number) => void;
+  children: ReactNode;
 }
 
-const variantClass: Record<WidgetVariant, string> = {
-  default: 'bg-white border rounded-2xl p-4',
-  primary: 'bg-[#455a4d] border-blue-500 rounded-2xl p-4',
-  secondary: 'bg-gray-100 border-gray-400 rounded-2xl p-4',
-}
-
-const sizeClass: Record<WidgetSize, string> = {
-  small: 'p-2 w-32 h-22',
-  medium: 'p-2 w-48 h-28',
-  large: 'p-2 w-64 h-44',
-}
-
-function Widget({ variant = 'default', size = 'medium', children, className }: WidgetProps) {
+const Widget: React.FC<WidgetProps> = ({ widget, isEditMode, onRemove, children }) => {
   return (
-    <div className={`${variantClass[variant]} ${sizeClass[size]}${className ? ` ${className}` : ''}`}>
-      {children}
+    <div 
+      className={`bg-white rounded-xl shadow-lg border-2 transition-all duration-200 hover:shadow-xl ${
+        isEditMode ? 'border-blue-300 cursor-move' : 'border-transparent'
+      }`}
+      style={{
+        gridColumn: `span ${widget.w}`,
+        gridRow: `span ${widget.h}`,
+      }}
+    >
+      <div className="p-4 h-full flex flex-col">
+        <div className="flex items-center justify-between mb-3">
+          <h3 className="font-semibold text-gray-800 text-sm">{widget.title}</h3>
+          {isEditMode && onRemove && (
+            <button 
+              onClick={() => onRemove(widget.id)}
+              className="text-red-500 hover:text-red-700 transition-colors"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          )}
+        </div>
+        <div className="flex-1">
+          {children}
+        </div>
+      </div>
     </div>
-  )
-}
+  );
+};
 
-export default Widget
+export default Widget;
+
