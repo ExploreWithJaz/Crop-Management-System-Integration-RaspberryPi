@@ -29,6 +29,7 @@ import 'react-resizable/css/styles.css';
 const ResponsiveGridLayout = WidthProvider(Responsive);
 
 export default function Dashboard() {
+  const [currentBreakpoint, setCurrentBreakpoint] = useState('lg');
   const [currentTime, setCurrentTime] = useState(new Date());
   const [isEditMode, setIsEditMode] = useState(false);
   const [widgets, setWidgets] = useState<Widget[]>([
@@ -62,9 +63,9 @@ export default function Dashboard() {
       { i: '8', x: 9, y: 3, w: 3, h: 3 }, // pH Level
       { i: '4', x: 0, y: 6, w: 6, h: 4 }, // Nutrients
       { i: '10', x: 6, y: 6, w: 6, h: 4 }, // Quick Stats
-      { i: '5', x: 0, y: 10, w: 12, h: 3 }, // Alerts
-      { i: '9', x: 0, y: 13, w: 6, h: 3 }, // Light
-      { i: '6', x: 0, y: 16, w: 12, h: 4 }, // Crop Status
+      { i: '5', x: 0, y: 10, w: 4, h: 3 }, // Alerts
+      { i: '9', x: 0, y: 13, w: 4, h: 3 }, // Light
+      { i: '6', x: 4, y: 16, w: 8, h: 4 }, // Crop Status
     ],
     sm: [
       { i: '1', x: 0, y: 0, w: 6, h: 6 }, // Weather
@@ -202,36 +203,39 @@ export default function Dashboard() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-green-50 to-blue-50 p-2 sm:p-4">
-      <div className="max-w-7xl mx-auto">
-        <Header 
-          currentTime={currentTime}
-          weatherData={weatherData}
-          isEditMode={isEditMode}
-          onToggleEditMode={handleToggleEditMode}
-        />
-        <h1 className="text-xl sm:text-2xl font-bold text-gray-800 mb-4">Dashboard</h1>
-        
-        <ResponsiveGridLayout
-          className="layout"
-          layouts={layouts}
-          breakpoints={{ lg: 1200, md: 996, sm: 768, xs: 480 }}
-          cols={{ lg: 12, md: 12, sm: 6, xs: 4 }}
-          rowHeight={60}
-          isDraggable={isEditMode}
-          isResizable={isEditMode}
-          onLayoutChange={onLayoutChange}
-          margin={[8, 8]}
-          containerPadding={[0, 0]}
-          useCSSTransforms={true}
-          compactType="vertical"
-        >
-          {widgets.map(widget => (
-            <div key={widget.id.toString()}>
-              {renderWidget(widget)}
-            </div>
-          ))}
-        </ResponsiveGridLayout>
+  <div className="min-h-screen bg-gradient-to-br from-green-50 to-blue-50 p-2 sm:p-4">
+    <div className="max-w-7xl mx-auto">
+      <Header 
+        currentTime={currentTime}
+        weatherData={weatherData}
+        isEditMode={isEditMode}
+        onToggleEditMode={handleToggleEditMode}
+      />
+      <h1 className="text-xl sm:text-2xl font-bold text-gray-800 mb-4">
+        Dashboard - Current Breakpoint: {currentBreakpoint}
+      </h1>
+      
+      <ResponsiveGridLayout
+        className="layout"
+        layouts={layouts}
+        breakpoints={{ lg: 1024, md: 768, sm: 640, xs: 480 }}
+        cols={{ lg: 12, md: 12, sm: 6, xs: 4 }}
+        rowHeight={60}
+        isDraggable={isEditMode}
+        isResizable={isEditMode}
+        onLayoutChange={onLayoutChange}
+        onBreakpointChange={(breakpoint) => setCurrentBreakpoint(breakpoint)}
+        margin={[8, 8]}
+        containerPadding={[0, 0]}
+        useCSSTransforms={true}
+        compactType="vertical"
+      >
+        {widgets.map(widget => (
+          <div key={widget.id.toString()}>
+            {renderWidget(widget)}
+          </div>
+        ))}
+      </ResponsiveGridLayout>
 
         <Footer 
           currentTime={currentTime}
