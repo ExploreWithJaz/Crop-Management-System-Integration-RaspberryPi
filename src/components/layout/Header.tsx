@@ -42,7 +42,7 @@ const Header: React.FC<HeaderProps> = ({
             }`}
           >
             <Settings className="w-3 h-3 sm:w-4 sm:h-4" />
-            <span className="hidden xs:block">{isEditMode ? 'Exit Edit' : 'Edit Layout'}</span>
+            <span className="hidden sm:flex">{isEditMode ? 'Exit Edit' : 'Edit Layout'}</span>
           </button>
         </div>
       </div>

@@ -1,4 +1,5 @@
 import React from 'react';
+import TitleWidget from '@/components/widgets/TitleWidget';
 import WeatherWidget from '@/components/widgets/WeatherWidget';
 import SoilMoistureWidget from '@/components/widgets/SoilMoistureWidget';
 import TemperatureWidget from '@/components/widgets/TemperatureWidget';
@@ -15,6 +16,7 @@ interface WidgetRendererProps {
   widget: Widget;
   isEditMode: boolean;
   onRemove: (id: number) => void;
+  onTitleChange?: (id: number, newTitle: string) => void;
   sensorData: SensorData;
   weatherData: WeatherData;
   cropStatus: CropStatus[];
@@ -25,6 +27,7 @@ const WidgetRenderer: React.FC<WidgetRendererProps> = ({
   widget,
   isEditMode,
   onRemove,
+  onTitleChange,
   sensorData,
   weatherData,
   cropStatus,
@@ -37,6 +40,8 @@ const WidgetRenderer: React.FC<WidgetRendererProps> = ({
   };
 
   switch (widget.type) {
+    case 'title':
+      return <TitleWidget {...commonProps} onTitleChange={onTitleChange} />;
     case 'weather':
       return <WeatherWidget {...commonProps} weatherData={weatherData} />;
     case 'soil-moisture':

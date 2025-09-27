@@ -14,16 +14,17 @@ export const defaultWidgets: Widget[] = [
 ];
 
 export const availableWidgets = [
-  { type: 'weather', title: 'Weather Forecast', defaultSize: { w: 4, h: 6 } },
-  { type: 'soil-moisture', title: 'Soil Moisture', defaultSize: { w: 2, h: 3 } },
-  { type: 'temperature', title: 'Temperature', defaultSize: { w: 2, h: 3 } },
-  { type: 'nutrients', title: 'Soil Nutrients', defaultSize: { w: 4, h: 6 } },
-  { type: 'alerts', title: 'System Alerts', defaultSize: { w: 6, h: 2 } },
-  { type: 'crop-status', title: 'Crop Status', defaultSize: { w: 12, h: 4 } },
-  { type: 'humidity', title: 'Humidity', defaultSize: { w: 2, h: 3 } },
-  { type: 'ph-level', title: 'pH Level', defaultSize: { w: 2, h: 3 } },
-  { type: 'light', title: 'Light Intensity', defaultSize: { w: 3, h: 2 } },
-  { type: 'quick-stats', title: 'Quick Stats', defaultSize: { w: 3, h: 2 } }
+  { type: 'title', title: 'Title Section', defaultSize: { w: 12, h: 2 }, description: 'Organizational title for grouping widgets' },
+  { type: 'weather', title: 'Weather Forecast', defaultSize: { w: 4, h: 6 }, description: 'Current weather and forecast' },
+  { type: 'soil-moisture', title: 'Soil Moisture', defaultSize: { w: 2, h: 3 }, description: 'Real-time soil moisture levels' },
+  { type: 'temperature', title: 'Temperature', defaultSize: { w: 2, h: 3 }, description: 'Air and soil temperature' },
+  { type: 'nutrients', title: 'Soil Nutrients', defaultSize: { w: 4, h: 6 }, description: 'NPK nutrient levels' },
+  { type: 'alerts', title: 'System Alerts', defaultSize: { w: 6, h: 2 }, description: 'System notifications and warnings' },
+  { type: 'crop-status', title: 'Crop Status', defaultSize: { w: 12, h: 4 }, description: 'Current crop health and growth stage' },
+  { type: 'humidity', title: 'Humidity', defaultSize: { w: 2, h: 3 }, description: 'Relative humidity levels' },
+  { type: 'ph-level', title: 'pH Level', defaultSize: { w: 2, h: 3 }, description: 'Soil pH measurements' },
+  { type: 'light', title: 'Light Intensity', defaultSize: { w: 3, h: 2 }, description: 'Light exposure levels' },
+  { type: 'quick-stats', title: 'Quick Stats', defaultSize: { w: 3, h: 2 }, description: 'Overview statistics' }
 ];
 
 export const saveWidgetLayout = (widgets: Widget[]) => {
